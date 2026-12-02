@@ -1,257 +1,714 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f5f8">
-  <meta name="description" content="Покроковий практичний гід зі створення, публікації та індексації власного сайту.">
-  <title>Від ідеї до публікації — практичний вебкурс</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Шлях створення сайту від ідеї до публікації: VS Code, Git, GitHub, HTML, CSS, JavaScript, Netlify, ШІ та індексація в Google." />
+  <meta name="theme-color" content="#eef1f6" />
+  <title>Шлях створення сайту — від ідеї до публікації</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- До першого малювання: позначка «JS увімкнено» (теми згорнуті) і збережена тема — без миготіння -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("webcourse-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#" aria-label="На головну">
-        <span class="brand-mark">W</span><span>Web<span class="brand-light">Start</span></span>
+  <!-- Декоративні плями за склом: фон однотонний, а скло отримує глибину -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+  </div>
+
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+
+  <!-- ===================== ШАПКА ===================== -->
+  <header class="header">
+    <div class="header__inner container">
+      <a class="logo" href="#top" aria-label="На початок">
+        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo__text">Web<b>Course</b></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mainNav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="mainNav">
-        <a href="#roadmap">Програма</a>
-        <a href="#tools">Інструменти</a>
-        <a href="#publish">Публікація</a>
-        <a class="nav-cta" href="#checklist">Мій прогрес <span aria-hidden="true">↗</span></a>
+
+      <nav class="nav" id="nav" aria-label="Розділи курсу">
+        <a href="#setup">Середовище</a>
+        <a href="#github">GitHub</a>
+        <a href="#build">Сайт</a>
+        <a href="#netlify">Netlify</a>
+        <a href="#ai">ШІ</a>
+        <a href="#google">Google</a>
       </nav>
+
+      <div class="header__tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Увімкнути темну тему">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Загальний прогрес курсу -->
+    <div class="progress" role="progressbar" aria-label="Прогрес курсу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="progress__bar" id="progressBar"></span>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> ПРАКТИЧНИЙ ВЕБКУРС · ДЛЯ ПОЧАТКІВЦІВ</div>
-          <h1>Від ідеї —<br>до <span class="gradient-text">власного сайту.</span></h1>
-          <p class="hero-description">Зроби перші кроки у веброзробці: підготуй середовище, створи сторінку, збережи код на GitHub і опублікуй її в інтернеті.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#roadmap">Почати навчання <span>→</span></a>
-            <a class="button button-quiet" href="#checklist">Переглянути план</a>
-          </div>
-          <div class="hero-meta"><span class="avatar-stack"><i>H</i><i>G</i><i>W</i></span><span>Практика замість зайвої теорії</span><span class="meta-separator">•</span><span>6 етапів</span></div>
+  <main id="main">
+    <!-- ===================== ГЕРОЙ ===================== -->
+    <section class="hero container" id="top">
+      <p class="eyebrow">Практичний курс · 6 етапів</p>
+      <h1 class="hero__title">Шлях створення сайту:<br /><span class="accent">від ідеї до публікації</span></h1>
+      <p class="hero__lead">
+        Встанови інструменти, створи сайт на HTML, CSS і JavaScript, збережи код на GitHub,
+        опублікуй через Netlify і додай у пошук Google. Кожна тема розкривається натисканням.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#setup">Почати з кроку 1 <span aria-hidden="true">→</span></a>
+        <button class="btn btn--glass" type="button" id="toggleAll" aria-pressed="false">Розгорнути все</button>
+      </div>
+
+      <ol class="steps glass" aria-label="Етапи курсу">
+        <li><a href="#setup"><b>1</b>Підготовка</a></li>
+        <li><a href="#github"><b>2</b>GitHub</a></li>
+        <li><a href="#build"><b>3</b>Створення</a></li>
+        <li><a href="#netlify"><b>4</b>Публікація</a></li>
+        <li><a href="#ai"><b>5</b>ШІ</a></li>
+        <li><a href="#google"><b>6</b>Google</a></li>
+      </ol>
+      <p class="hero__progress"><span id="progressText">0 з 0 тем виконано</span></p>
+    </section>
+
+    <!-- ===================== 1. ПІДГОТОВКА ===================== -->
+    <section class="section container" id="setup" aria-labelledby="setup-title">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <div>
+          <p class="section__kicker">🛠️ Підготовка середовища</p>
+          <h2 class="section__title" id="setup-title">Інструменти, без яких не обійтись</h2>
         </div>
-        <div class="hero-visual" aria-label="Ілюстрація структури вебсайту">
-          <div class="visual-glow"></div>
-          <div class="browser-card glass">
-            <div class="browser-top"><div class="window-dots"><i></i><i></i><i></i></div><div class="browser-url">my-first-website.dev</div><span class="browser-menu">•••</span></div>
-            <div class="browser-content">
-              <div class="mock-nav"><b><span class="mock-logo"></span> my website</b><span>Про мене　 Проєкти　 Контакти</span></div>
-              <div class="mock-hero"><div class="mock-label">ВІТАЮ НА МОЄМУ САЙТІ</div><div class="mock-heading">Ідеї стають<br><em>реальністю.</em></div><div class="mock-line"></div><div class="mock-button"></div></div>
-              <div class="mock-cards"><i></i><i></i><i></i></div>
+      </header>
+
+      <div class="topics">
+        <article class="topic glass" data-topic="vscode">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🧩</span>
+              <span class="topic__title">Встановлення VS Code</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p><strong>VS Code (Visual Studio Code)</strong> — безкоштовний, легкий і зручний редактор для веброзробки.</p>
+              <ol class="list">
+                <li>Перейди на <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a>.</li>
+                <li>Завантаж версію для своєї операційної системи (Windows, macOS або Linux).</li>
+                <li>Встанови програму, залишаючи стандартні налаштування.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
             </div>
-            <div class="floating-tag tag-html"><span>&lt;/&gt;</span> HTML</div>
-            <div class="floating-tag tag-css"><span>✳</span> CSS</div>
-            <div class="floating-tag tag-js"><span>JS</span> JavaScript</div>
           </div>
-          <div class="visual-caption"><span class="caption-icon">✦</span><span><b>Твій перший проєкт</b><small>Починається з одного файлу</small></span></div>
-        </div>
+        </article>
+
+        <article class="topic glass" data-topic="git-install">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">⚙️</span>
+              <span class="topic__title">Встановлення Git</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p><strong>Git</strong> — система контролю версій. Вона зберігає зміни в коді, дозволяє працювати з репозиторіями на GitHub і публікувати сайт на Netlify.</p>
+              <ol class="list">
+                <li>Зайди на <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">git-scm.com/downloads</a>.</li>
+                <li>Завантаж і встанови Git — натискай «Next» з налаштуваннями за замовчуванням.</li>
+                <li>Відкрий <strong>термінал VS Code</strong> або Command Prompt і введи:</li>
+              </ol>
+              <pre class="code"><code>git --version</code></pre>
+              <p class="note note--ok">✅ Бачиш номер версії — Git встановлено успішно.</p>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="git-config">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🧠</span>
+              <span class="topic__title">Налаштування Git</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>Перед першою роботою з Git один раз введи свої дані в терміналі:</p>
+              <pre class="code"><code>git config --global user.name "Твоє ім’я"
+git config --global user.email "твоя@пошта.com"</code></pre>
+              <p>Так коміти на GitHub підписуватимуться твоїм ім’ям.</p>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="accounts">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🔑</span>
+              <span class="topic__title">Облікові записи GitHub і Netlify</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <div class="cards">
+                <div class="mini">
+                  <h4>GitHub</h4>
+                  <p>Зареєструйся або увійди на <a href="https://github.com" target="_blank" rel="noopener">github.com</a>. Тут зберігатиметься твій сайт — у репозиторії.</p>
+                </div>
+                <div class="mini">
+                  <h4>Netlify</h4>
+                  <p>Створи акаунт на <a href="https://www.netlify.com" target="_blank" rel="noopener">netlify.com</a> через GitHub — так простіше підключити сайт. Netlify сам візьме код із репозиторію й опублікує його онлайн.</p>
+                </div>
+              </div>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="stats-section">
-      <div class="container stats-grid">
-        <div><strong>01—06</strong><span>Послідовні етапи</span></div>
-        <div><strong>3</strong><span>Основні файли сайту</span></div>
-        <div><strong>0₴</strong><span>Вартість стартових інструментів</span></div>
-        <div><strong>∞</strong><span>Можливостей для ідей</span></div>
+    <!-- ===================== 2. GITHUB ===================== -->
+    <section class="section container" id="github" aria-labelledby="github-title">
+      <header class="section__head">
+        <span class="section__num">02</span>
+        <div>
+          <p class="section__kicker">🧱 Git-репозиторій</p>
+          <h2 class="section__title" id="github-title">Створи репозиторій і завантаж сайт на GitHub</h2>
+        </div>
+      </header>
+      <p class="section__lead">🎯 <strong>Мета:</strong> зберегти проєкт у хмарі, щоб його бачили інші, а Netlify міг підключитися для публікації.</p>
+
+      <div class="topics">
+        <article class="topic glass" data-topic="repo-create">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">📦</span>
+              <span class="topic__title">Створи репозиторій на GitHub</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Зайди на <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</li>
+                <li>У правому верхньому куті натисни <kbd>+</kbd> → <strong>New repository</strong>.</li>
+                <li>Введи назву, наприклад <code>webcourse</code>.</li>
+                <li>Обери <strong>Public</strong>, щоб сайт був доступний усім.</li>
+                <li>Натисни <strong>Create repository</strong>.</li>
+              </ol>
+              <p>GitHub створить порожнє сховище й покаже, як підключити його до твого проєкту.</p>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="repo-clone">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">💻</span>
+              <span class="topic__title">Підключи Git до папки сайту у VS Code</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Обери папку для проєкту й відкрий її: <strong>Файл → Відкрити папку</strong>.</li>
+                <li>Увімкни термінал: <kbd>Ctrl</kbd> + <kbd>`</kbd> або <strong>View → Terminal</strong>.</li>
+                <li>Склонуй свій репозиторій:</li>
+              </ol>
+              <pre class="code"><code>git clone https://github.com/твій_логін/webcourse.git</code></pre>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section roadmap-section" id="roadmap">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">ТВІЙ МАРШРУТ</div><h2>Шлях створення сайту</h2></div>
-          <p>Рухайся крок за кроком. Відкривай потрібний розділ, виконуй завдання та відзначай завершені етапи.</p>
+    <!-- ===================== 3. СТВОРЕННЯ САЙТУ ===================== -->
+    <section class="section container" id="build" aria-labelledby="build-title">
+      <header class="section__head">
+        <span class="section__num">03</span>
+        <div>
+          <p class="section__kicker">⚙️ HTML + CSS + JS + AI</p>
+          <h2 class="section__title" id="build-title">Створення сайту</h2>
         </div>
-        <div class="progress-panel glass">
-          <div class="progress-top"><div><b>Твій навчальний прогрес</b><span id="progressText">0 із 6 етапів завершено</span></div><strong id="progressPercent">0%</strong></div>
-          <div class="progress-track"><span id="progressBar"></span></div>
-        </div>
+      </header>
 
-        <div class="accordion-list">
-          <article class="accordion-item open" id="tools">
-            <button class="accordion-trigger" aria-expanded="true" aria-controls="panel-1">
-              <span class="step-number">01</span><span class="accordion-title-wrap"><span class="accordion-kicker">ПІДГОТОВКА</span><span class="accordion-title">Підготуй робоче середовище</span><span class="accordion-subtitle">Редактор коду, Git та потрібні акаунти</span></span><span class="step-status">01</span><span class="chevron">⌄</span>
+      <div class="topics">
+        <article class="topic glass" data-topic="files">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🗂️</span>
+              <span class="topic__title">Створи файли проєкту</span>
+              <span class="topic__chev" aria-hidden="true"></span>
             </button>
-            <div class="accordion-panel" id="panel-1"><div class="panel-inner">
-              <p class="intro-text">Перед початком роботи встанови інструменти, у яких будеш писати код, зберігати його версії та публікувати результат.</p>
-              <div class="content-grid">
-                <div class="info-card"><div class="card-icon purple">⌘</div><h3>1. Встанови VS Code</h3><p><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a> — безкоштовний редактор для HTML, CSS і JavaScript.</p><ol><li>Відкрий сайт VS Code.</li><li>Завантаж версію для Windows, macOS або Linux.</li><li>Встанови програму зі стандартними налаштуваннями.</li></ol></div>
-                <div class="info-card"><div class="card-icon orange">⌥</div><h3>2. Встанови Git</h3><p><a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a> допомагає відстежувати зміни в коді та працювати з GitHub.</p><ol><li>Завантаж Git для своєї ОС.</li><li>Встанови його зі стандартними параметрами.</li><li>Відкрий термінал і перевір версію:</li></ol><pre><code>git --version</code></pre><p class="success-note">✓ Якщо з’явився номер версії — Git працює.</p></div>
-                <div class="info-card"><div class="card-icon blue">⚙</div><h3>3. Налаштуй Git</h3><p>Вкажи ім’я та електронну пошту, які використовуватимуться в історії комітів.</p><pre><code>git config --global user.name "Твоє ім’я"
-git config --global user.email "твоя@пошта.com"</code></pre><p class="muted">Це налаштування зазвичай потрібно виконати лише один раз на комп’ютері.</p></div>
-                <div class="info-card"><div class="card-icon green">◎</div><h3>4. Створи акаунти</h3><ul class="link-list"><li><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a><span>Хмарне сховище для коду та історії змін.</span></li><li><a href="https://www.netlify.com/" target="_blank" rel="noopener">Netlify ↗</a><span>Сервіс для публікації сайту в інтернеті.</span></li></ul><p>Зареєструйся на обох платформах. Для Netlify зручно використати вхід через GitHub.</p></div>
-              </div>
-            </div></div>
-          </article>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>У папці <code>webcourse</code> створи три файли:</p>
+              <ul class="files">
+                <li><span class="tag tag--html">HTML</span> index.html <small>структура</small></li>
+                <li><span class="tag tag--css">CSS</span> style.css <small>вигляд</small></li>
+                <li><span class="tag tag--js">JS</span> script.js <small>поведінка</small></li>
+              </ul>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
 
-          <article class="accordion-item" id="github">
-            <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-2">
-              <span class="step-number">02</span><span class="accordion-title-wrap"><span class="accordion-kicker">КОНТРОЛЬ ВЕРСІЙ</span><span class="accordion-title">Створи репозиторій на GitHub</span><span class="accordion-subtitle">Збережи проєкт у хмарі та підготуй його до публікації</span></span><span class="step-status">02</span><span class="chevron">⌄</span>
+        <article class="topic glass" data-topic="html">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">📄</span>
+              <span class="topic__title">Базова структура: index.html</span>
+              <span class="topic__chev" aria-hidden="true"></span>
             </button>
-            <div class="accordion-panel" id="panel-2"><div class="panel-inner">
-              <p class="intro-text">Репозиторій — це місце, де зберігається код проєкту та історія всіх його змін. Він також стане джерелом для автоматичної публікації через Netlify.</p>
-              <div class="numbered-steps">
-                <div class="numbered-step"><span>1</span><div><h3>Створи новий репозиторій</h3><p>На <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> натисни <b>+</b> → <b>New repository</b>. Назви його, наприклад, <code>webcourse</code>, обери Public і натисни Create repository.</p></div></div>
-                <div class="numbered-step"><span>2</span><div><h3>Відкрий папку проєкту у VS Code</h3><p>Створи папку на комп’ютері та відкрий її через File → Open Folder. Далі відкрий термінал: Terminal → New Terminal.</p></div></div>
-                <div class="numbered-step"><span>3</span><div><h3>Клонуй репозиторій</h3><p>Скопіюй адресу свого репозиторію на GitHub і виконай команду в терміналі:</p><pre><code>git clone https://github.com/твій-логін/webcourse.git</code></pre><p class="muted">Або, якщо папка проєкту вже створена й містить файли, підключи віддалений репозиторій командою <code>git remote add origin URL</code> після <code>git init</code>.</p></div></div>
-              </div>
-              <div class="tip-box"><span>💡</span><p><b>Порада.</b> Називай репозиторій коротко, латиницею та без пробілів. Наприклад: <code>my-first-site</code>.</p></div>
-            </div></div>
-          </article>
-
-          <article class="accordion-item" id="create">
-            <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-3">
-              <span class="step-number">03</span><span class="accordion-title-wrap"><span class="accordion-kicker">РОЗРОБКА</span><span class="accordion-title">Створи власний сайт</span><span class="accordion-subtitle">HTML задає структуру, CSS — вигляд, JavaScript — поведінку</span></span><span class="step-status">03</span><span class="chevron">⌄</span>
-            </button>
-            <div class="accordion-panel" id="panel-3"><div class="panel-inner">
-              <p class="intro-text">У папці проєкту створи три основні файли. Це мінімальна структура простого статичного сайту без фреймворків.</p>
-              <div class="file-list"><div><span class="file-icon html">5</span><span><b>index.html</b><small>Структура та зміст сторінки</small></span></div><div><span class="file-icon css">✳</span><span><b>style.css</b><small>Кольори, шрифти, розташування та адаптивність</small></span></div><div><span class="file-icon js">JS</span><span><b>script.js</b><small>Інтерактивність та логіка</small></span></div></div>
-              <h3 class="subheading">Базова структура HTML</h3><p>Почни з каркаса сторінки та підключи CSS у блоці <code>head</code>, а JavaScript — перед закривальним тегом <code>body</code> або з атрибутом <code>defer</code>.</p>
-              <pre><code>&lt;!DOCTYPE html&gt;
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <pre class="code" data-lang="HTML"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="uk"&gt;
 &lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
   &lt;title&gt;Мій перший сайт&lt;/title&gt;
-  &lt;link rel="stylesheet" href="style.css"&gt;
-  &lt;script src="script.js" defer&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="style.css" /&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;h1&gt;Всім привіт! 👋&lt;/h1&gt;
   &lt;p&gt;Це мій перший сайт на HTML, CSS і JavaScript.&lt;/p&gt;
   &lt;button id="helloBtn"&gt;Натисни мене&lt;/button&gt;
+
+  &lt;script src="script.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-              <h3 class="subheading">Додай стилі у style.css</h3><pre><code>:root {
-  --color-bg: #f4f6fb;
-  --color-text: #202438;
-  --color-accent: #6558e8;
-}
-body {
-  font-family: Arial, sans-serif;
-  color: var(--color-text);
-  background: var(--color-bg);
-  text-align: center;
-  padding: 4rem 1rem;
-}
-button {
-  background: var(--color-accent);
-  color: white;
-  border: 0;
-  padding: 12px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-}</code></pre>
-              <h3 class="subheading">Додай взаємодію у script.js</h3><pre><code>const helloBtn = document.querySelector("#helloBtn");
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
 
-helloBtn.addEventListener("click", () =&gt; {
-  alert("Вітаю! Ти створив свій перший сайт 🚀");
-});</code></pre>
-              <div class="tip-box"><span>✨</span><p><b>Спробуй самостійно:</b> зміни заголовок, колір кнопки та текст повідомлення. Збережи файли й відкрий <code>index.html</code> у браузері.</p></div>
-            </div></div>
-          </article>
-
-          <article class="accordion-item" id="commit">
-            <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-4">
-              <span class="step-number">04</span><span class="accordion-title-wrap"><span class="accordion-kicker">ЗБЕРЕЖЕННЯ ЗМІН</span><span class="accordion-title">Завантаж код на GitHub</span><span class="accordion-subtitle">Додай файли, створи коміт і відправ зміни</span></span><span class="step-status">04</span><span class="chevron">⌄</span>
+        <article class="topic glass" data-topic="css">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🎨</span>
+              <span class="topic__title">Стилі: style.css</span>
+              <span class="topic__chev" aria-hidden="true"></span>
             </button>
-            <div class="accordion-panel" id="panel-4"><div class="panel-inner">
-              <p class="intro-text">Коли внесеш зміни у файли, відкрий термінал у папці проєкту та виконай три команди:</p>
-              <pre><code>git add .
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <pre class="code" data-lang="CSS"><code>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 100px;
+  background-color: #f0f0f0;
+}
+
+h1 {
+  color: #333;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}</code></pre>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="js">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">⚡</span>
+              <span class="topic__title">Взаємодія: script.js</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <pre class="code" data-lang="JS"><code>document.getElementById("helloBtn").addEventListener("click", function () {
+  alert("Вітаю! Ви створили свій перший сайт 🚀");
+});</code></pre>
+              <div class="demo">
+                <span>Спробуй, як це працює:</span>
+                <button class="btn btn--primary btn--sm" type="button" id="helloBtn">Натисни мене</button>
+              </div>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="push">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">☁️</span>
+              <span class="topic__title">Збережи код у репозиторій GitHub</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>Щоразу, коли змінюєш код, введи в терміналі VS Code:</p>
+              <pre class="code"><code>git add .
 git commit -m "update site"
 git push</code></pre>
-              <div class="command-grid"><div><code>git add .</code><p>Додає всі зміни з поточної папки до наступного коміту.</p></div><div><code>git commit -m "..."</code><p>Зберігає підготовлені зміни в локальній історії Git.</p></div><div><code>git push</code><p>Надсилає локальні коміти до віддаленого репозиторію на GitHub.</p></div></div>
-              <div class="tip-box"><span>🔎</span><p><b>Якщо це перше завантаження:</b> переконайся, що налаштовано віддалений репозиторій і потрібну гілку. Git може попросити авторизуватися.</p></div>
-            </div></div>
-          </article>
+              <dl class="terms">
+                <div><dt><code>git add</code></dt><dd>додати файл або зміни до черги збереження</dd></div>
+                <div><dt><code>.</code></dt><dd>усі файли в поточній папці та її підпапках</dd></div>
+                <div><dt><code>git commit</code></dt><dd>зберегти зміни в локальній історії</dd></div>
+                <div><dt><code>-m</code></dt><dd>message — повідомлення до коміту</dd></div>
+                <div><dt><code>"update site"</code></dt><dd>короткий опис, що саме ти змінив</dd></div>
+                <div><dt><code>git push</code></dt><dd>надіслати зміни на GitHub</dd></div>
+              </dl>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <article class="accordion-item" id="publish">
-            <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-5">
-              <span class="step-number">05</span><span class="accordion-title-wrap"><span class="accordion-kicker">ПУБЛІКАЦІЯ</span><span class="accordion-title">Опублікуй сайт через Netlify</span><span class="accordion-subtitle">Перетвори локальний проєкт на доступний онлайн-сайт</span></span><span class="step-status">05</span><span class="chevron">⌄</span>
-            </button>
-            <div class="accordion-panel" id="panel-5"><div class="panel-inner">
-              <p class="intro-text">Netlify може автоматично публікувати сайт щоразу, коли ти надсилаєш оновлення до GitHub.</p>
-              <div class="publish-flow"><div class="flow-step"><span class="flow-icon">G</span><b>GitHub</b><small>Репозиторій із файлами сайту</small></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-icon netlify">N</span><b>Netlify</b><small>Збірка та автоматичний деплой</small></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-icon globe">↗</span><b>Твій сайт</b><small>Публічна адреса в інтернеті</small></div></div>
-              <div class="numbered-steps">
-                <div class="numbered-step"><span>1</span><div><h3>Увійди в Netlify</h3><p>Відкрий <a href="https://www.netlify.com/" target="_blank" rel="noopener">netlify.com</a> та авторизуйся через GitHub.</p></div></div>
-                <div class="numbered-step"><span>2</span><div><h3>Імпортуй проєкт</h3><p>Обери <b>Add new site → Import an existing project</b>, а потім GitHub. Дозволь доступ до потрібного репозиторію.</p></div></div>
-                <div class="numbered-step"><span>3</span><div><h3>Перевір налаштування</h3><p>Обери репозиторій <code>webcourse</code>. Для звичайного HTML/CSS/JS-сайту команда збірки та папка публікації зазвичай не потрібні — кореневої папки достатньо.</p></div></div>
-                <div class="numbered-step"><span>4</span><div><h3>Натисни Deploy</h3><p>Після завершення деплою Netlify надасть адресу на кшталт <code>назва-сайту.netlify.app</code>. Відкрий її та перевір сайт на телефоні й комп’ютері.</p></div></div>
-              </div>
-              <p class="success-note">✓ Надалі кожен успішний <code>git push</code> може запускати нове автоматичне розгортання.</p>
-            </div></div>
-          </article>
+    <!-- ===================== 4. NETLIFY ===================== -->
+    <section class="section container" id="netlify" aria-labelledby="netlify-title">
+      <header class="section__head">
+        <span class="section__num">04</span>
+        <div>
+          <p class="section__kicker">🚀 Публікація</p>
+          <h2 class="section__title" id="netlify-title">Публікація сайту через Netlify</h2>
+        </div>
+      </header>
 
-          <article class="accordion-item" id="seo">
-            <button class="accordion-trigger" aria-expanded="false" aria-controls="panel-6">
-              <span class="step-number">06</span><span class="accordion-title-wrap"><span class="accordion-kicker">ПОШУК І SEO</span><span class="accordion-title">Додай сайт до Google</span><span class="accordion-subtitle">Підтверди права власності та надішли сторінку на індексацію</span></span><span class="step-status">06</span><span class="chevron">⌄</span>
+      <div class="topics">
+        <article class="topic glass" data-topic="netlify-connect">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🔗</span>
+              <span class="topic__title">Крок 1. Підключення до GitHub</span>
+              <span class="topic__chev" aria-hidden="true"></span>
             </button>
-            <div class="accordion-panel" id="panel-6"><div class="panel-inner">
-              <p class="intro-text">Щоб Google міг знаходити сторінку, додай її до Google Search Console. Індексація не відбувається миттєво й не гарантує показ у пошуку.</p>
-              <div class="numbered-steps">
-                <div class="numbered-step"><span>1</span><div><h3>Переконайся, що сайт доступний</h3><p>Відкрий публічну адресу Netlify та перевір, що сторінка завантажується без помилок. Скопіюй повний URL з HTTPS.</p></div></div>
-                <div class="numbered-step"><span>2</span><div><h3>Відкрий Google Search Console</h3><p>Перейди на <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a> та увійди в Google-акаунт.</p></div></div>
-                <div class="numbered-step"><span>3</span><div><h3>Додай адресу сайту</h3><p>Обери тип ресурсу <b>Префікс URL</b> і введи повну адресу, наприклад <code>https://webcourse.netlify.app/</code>.</p></div></div>
-                <div class="numbered-step"><span>4</span><div><h3>Підтверди права власності</h3><p>Обери спосіб HTML-тег і скопіюй виданий Google метатег:</p><pre><code>&lt;meta name="google-site-verification" content="ТВІЙ_КОД" /&gt;</code></pre><p>Встав його в секцію <code>&lt;head&gt;</code> файлу <code>index.html</code>, збережи зміни та виконай <code>git add .</code>, <code>git commit</code> і <code>git push</code>. Дочекайся оновлення сайту та натисни Verify у Search Console.</p></div></div>
-                <div class="numbered-step"><span>5</span><div><h3>Запроси індексацію</h3><p>У Search Console відкрий Перевірка URL (URL Inspection), встав адресу сторінки та натисни Request Indexing, якщо ця опція доступна.</p></div></div>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Перейди на <a href="https://www.netlify.com" target="_blank" rel="noopener">netlify.com</a>.</li>
+                <li>Натисни <strong>Log in → GitHub</strong> і увійди через свій акаунт.</li>
+                <li>Натисни <strong>Add new site → Import an existing project</strong>.</li>
+                <li>Обери <strong>GitHub</strong> як джерело коду.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="netlify-deploy">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🌐</span>
+              <span class="topic__title">Крок 2. Вибери репозиторій і опублікуй</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Знайди у списку репозиторій <code>webcourse</code> і натисни на нього.</li>
+                <li>У полі <strong>Build settings</strong> нічого не змінюй — для HTML/CSS/JS це не потрібно.</li>
+                <li>Натисни <strong>Deploy site</strong>.</li>
+              </ol>
+              <p class="note">💫 Сайт з’явиться онлайн за кілька секунд, а після кожного <code>git push</code> Netlify оновлюватиме його сам.</p>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 5. ШІ ===================== -->
+    <section class="section container" id="ai" aria-labelledby="ai-title">
+      <header class="section__head">
+        <span class="section__num">05</span>
+        <div>
+          <p class="section__kicker">🤖 Штучний інтелект</p>
+          <h2 class="section__title" id="ai-title">Використовуй ШІ для власної ідеї сайту</h2>
+        </div>
+      </header>
+
+      <div class="topics">
+        <article class="topic glass" data-topic="ai-uses">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">✨</span>
+              <span class="topic__title">Що можна доручити ШІ</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>ChatGPT та інші AI-інструменти допоможуть:</p>
+              <ul class="list list--dots">
+                <li>згенерувати HTML-шаблон — «зроби адаптивну сторінку з меню та футером»;</li>
+                <li>написати стилі CSS — «додай стиль як у сучасного сайту-портфоліо»;</li>
+                <li>створити простий JS-скрипт — «зроби кнопку, яка змінює колір фону».</li>
+              </ul>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="ai-prompt">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">💡</span>
+              <span class="topic__title">Готовий промт для ChatGPT</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <div class="prompt" id="promptText">
+                <p>Створи повністю готовий сучасний адаптивний сайт (mobile-first), використовуючи чистий HTML5, CSS3 і JavaScript (без фреймворків), у трьох основних файлах <b>index.html, style.css, script.js</b>.</p>
+                <p>У кожній секції має бути <b>тема з назвою</b>, яка <b>розкривається при натисканні</b> (плавне розгортання).</p>
+                <ul>
+                  <li>принцип <b>mobile-first</b>, щоб сайт коректно виглядав на смартфонах, планшетах і комп’ютерах;</li>
+                  <li>мінімалістичний, чистий стиль (однотонний фон, м’які тіні, плавні переходи);</li>
+                  <li>використовуй константи для кольорів та інших стилів;</li>
+                  <li>плавні анімації для відкривання/закривання блоків;</li>
+                  <li>ефект матового прозорого скла (glassmorphism) для карток та секцій.</li>
+                </ul>
+                <p>🔹 Використай цей контент для структури сторінки: <i>[додай власний контент]</i></p>
               </div>
-              <div class="tip-box"><span>🗺️</span><p><b>Додатково — sitemap.xml.</b> Для невеликого сайту можна створити карту сайту в корені проєкту. Вкажи в ній справжню адресу свого сайту, а потім надішли <code>sitemap.xml</code> у розділі Sitemaps в Search Console.</p></div>
-              <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+              <button class="btn btn--primary btn--sm" type="button" data-copy="#promptText">Скопіювати промт</button>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="ai-tips">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🧭</span>
+              <span class="topic__title">Поради для ефективної роботи з ChatGPT</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Пиши конкретно, чітко формулюй завдання.</li>
+                <li>Проси «покроково» або «з прикладом».</li>
+                <li>Надсилай фрагменти свого коду — ChatGPT пояснить, що не працює.</li>
+                <li>Використовуй підказки:</li>
+              </ol>
+              <div class="chips">
+                <span>«Зроби цей код простішим»</span>
+                <span>«Додай анімацію при наведенні»</span>
+                <span>«Оптимізуй для швидкого завантаження»</span>
+              </div>
+              <blockquote class="quote">💡 Штучний інтелект не замінює тебе, а допомагає писати код швидше й з підказками.</blockquote>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 6. GOOGLE ===================== -->
+    <section class="section container" id="google" aria-labelledby="google-title">
+      <header class="section__head">
+        <span class="section__num">06</span>
+        <div>
+          <p class="section__kicker">🌍 Пошук</p>
+          <h2 class="section__title" id="google-title">Додавання сайту до індексації Google</h2>
+        </div>
+      </header>
+
+      <div class="topics">
+        <article class="topic glass" data-topic="g-check">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🔎</span>
+              <span class="topic__title">Перевір доступність сайту</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Відкрий свій сайт, наприклад <code>https://твій-сайт.netlify.app</code>.</li>
+                <li>Переконайся, що сторінка відкривається без помилок.</li>
+                <li>Скопіюй посилання — воно знадобиться далі.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="g-console">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🧭</span>
+              <span class="topic__title">Створи акаунт у Google Search Console</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Перейди на <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a>.</li>
+                <li>Натисни <strong>«Почати» (Start now)</strong>.</li>
+                <li>Увійди під своїм акаунтом Google.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="g-add">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🏠</span>
+              <span class="topic__title">Додай свій сайт</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Вибери варіант <strong>«Префікс URL»</strong>.</li>
+                <li>Введи адресу сайту з Netlify, наприклад <code>https://webcourse.netlify.app</code>.</li>
+                <li>Натисни <strong>Далі (Continue)</strong>.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="g-verify">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🔐</span>
+              <span class="topic__title">Підтверди власність сайту</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>Google попросить підтвердити, що сайт належить тобі. Обери метод <strong>HTML tag</strong>:</p>
+              <ol class="list">
+                <li>Скопіюй код такого вигляду:</li>
+              </ol>
+              <pre class="code" data-lang="HTML"><code>&lt;meta name="google-site-verification" content="твій_код_перевірки" /&gt;</code></pre>
+              <ol class="list" start="2">
+                <li>Встав його в розділ <code>&lt;head&gt;</code> файлу <code>index.html</code>:</li>
+              </ol>
+              <pre class="code" data-lang="HTML"><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="google-site-verification" content="твій_код_перевірки" /&gt;
+  &lt;title&gt;Мій сайт&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+              <ol class="list" start="3">
+                <li>Збережи зміни, закоміть у GitHub і зачекай 1–2 хвилини, поки Netlify оновить сайт.</li>
+                <li>Повернись у Google Search Console і натисни <strong>Verify (Перевірити)</strong>.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="g-index">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">📈</span>
+              <span class="topic__title">Додай сайт в індексацію</span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <ol class="list">
+                <li>Після підтвердження відкрий вкладку <strong>URL Inspection (Перевірка URL)</strong>.</li>
+                <li>Встав адресу свого сайту: <code>https://webcourse.netlify.app/</code></li>
+                <li>Натисни <strong>Request Indexing (Запросити індексацію)</strong>.</li>
+                <li>Google поставить сайт у чергу на сканування — зазвичай це займає кілька днів.</li>
+              </ol>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic glass" data-topic="g-sitemap">
+          <h3 class="topic__head">
+            <button class="topic__btn" type="button" aria-expanded="false">
+              <span class="topic__icon" aria-hidden="true">🗺️</span>
+              <span class="topic__title">sitemap.xml <span class="badge">необов’язково</span></span>
+              <span class="topic__chev" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="topic__panel">
+            <div class="topic__body">
+              <p>Створи файл <code>sitemap.xml</code> у корені сайту:</p>
+              <pre class="code" data-lang="XML"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
   &lt;url&gt;
-    &lt;loc&gt;https://твій-сайт.netlify.app/&lt;/loc&gt;
-    &lt;priority&gt;1.0&lt;/priority&gt;
+    &lt;loc&gt;https://webcourse.netlify.app/&lt;/loc&gt;
+    &lt;priority&gt;1.00&lt;/priority&gt;
   &lt;/url&gt;
 &lt;/urlset&gt;</code></pre>
-            </div></div>
-          </article>
-        </div>
+              <ol class="list">
+                <li>Завантаж файл у репозиторій — Netlify оновить сайт.</li>
+                <li>У Google Search Console відкрий розділ <strong>Sitemaps</strong> і додай <code>sitemap.xml</code>.</li>
+              </ol>
+              <p class="note note--ok">✅ <strong>Результат:</strong> за кілька днів твій сайт з’явиться в результатах пошуку Google.</p>
+              <label class="done"><input type="checkbox" /> <span>Готово</span></label>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section ai-section" id="ai">
-      <div class="container ai-card">
-        <div class="ai-copy"><div class="eyebrow">ТВІЙ КРЕАТИВНИЙ ПОМІЧНИК</div><h2>Використовуй ШІ,<br>щоб рухатися швидше.</h2><p>ChatGPT та інші AI-інструменти можуть допомогти з ідеями, шаблонами, поясненнями коду й пошуком помилок. Але рішення та перевірка результату — за тобою.</p><a class="button button-primary" href="https://chatgpt.com/" target="_blank" rel="noopener">Спробувати ChatGPT ↗</a></div>
-        <div class="prompt-card"><div class="prompt-header"><span class="prompt-dot"></span><b>ПРИКЛАД ЗАПИТУ</b><button id="copyPrompt" class="copy-button" type="button">Копіювати ↗</button></div><p id="promptText">Створи сучасний адаптивний сайт на чистих HTML, CSS і JavaScript. Зроби mobile-first дизайн, зрозумілу навігацію, секції з плавним розгортанням, доступні кнопки та охайну структуру. Розділи код на index.html, style.css і script.js. Ось мій контент: [додай власний контент].</p><span class="prompt-hint" id="copyHint" aria-live="polite">Готовий промт — скопіюй та адаптуй під свою ідею.</span></div>
-      </div>
-    </section>
-
-    <section class="section tips-section">
-      <div class="container tips-grid">
-        <div><div class="eyebrow">КОРИСНІ ЗВИЧКИ</div><h2>Навчайся ефективно</h2><p class="tips-lead">Кілька простих принципів, які допоможуть не загубитися на старті.</p></div>
-        <div class="tips-list"><div><span>01</span><p><b>Формулюй конкретне завдання.</b> Опиши, що має робити сайт і для кого він створений.</p></div><div><span>02</span><p><b>Рухайся невеликими кроками.</b> Спочатку структура, потім стилі, після цього — інтерактивність.</p></div><div><span>03</span><p><b>Перевіряй код.</b> Відкривай сайт у браузері та дивись помилки в інструментах розробника.</p></div><div><span>04</span><p><b>Експериментуй.</b> Проси ШІ спростити код, пояснити помилку чи запропонувати анімацію — і розбирайся, як це працює.</p></div></div>
-      </div>
-    </section>
-
-    <section class="section checklist-section" id="checklist">
-      <div class="container checklist-card glass">
-        <div><div class="eyebrow">ЧАС ДІЯТИ</div><h2>Твій сайт починається<br>з першого кроку.</h2><p>Відзначай виконані завдання. Прогрес зберігається у цьому браузері.</p><button class="reset-button" id="resetProgress" type="button">Скинути прогрес</button></div>
-        <div class="checklist" id="checklistItems">
-          <label><input type="checkbox" data-step="0"><span class="custom-check"></span><span>Встановив VS Code і Git</span></label>
-          <label><input type="checkbox" data-step="1"><span class="custom-check"></span><span>Створив репозиторій GitHub</span></label>
-          <label><input type="checkbox" data-step="2"><span class="custom-check"></span><span>Підготував HTML, CSS і JS</span></label>
-          <label><input type="checkbox" data-step="3"><span class="custom-check"></span><span>Завантажив код на GitHub</span></label>
-          <label><input type="checkbox" data-step="4"><span class="custom-check"></span><span>Опублікував сайт через Netlify</span></label>
-          <label><input type="checkbox" data-step="5"><span class="custom-check"></span><span>Налаштував Google Search Console</span></label>
-        </div>
+    <!-- ===================== ФІНАЛ ===================== -->
+    <section class="finale container">
+      <div class="finale__card glass">
+        <h2>🎉 Вітаю — твій сайт онлайн!</h2>
+        <p>Ти пройшов шлях від порожньої папки до сайту в інтернеті та в пошуку Google. Далі — експериментуй, додавай сторінки й розвивай свою ідею.</p>
+        <button class="btn btn--glass btn--sm" type="button" id="resetProgress">Скинути прогрес</button>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">W</span><span>Web<span class="brand-light">Start</span></span></a><p>Створи. Опублікуй. Поділися зі світом.</p><span>© <span id="year"></span> WebStart · Навчайся через практику</span></div></footer>
+  <footer class="footer container">
+    <p>© <span id="year"></span> WebCourse · Від ідеї до публікації</p>
+    <a href="#top">Нагору ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

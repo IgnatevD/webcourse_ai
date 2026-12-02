@@ -1,108 +1,264 @@
-/* WebStart interactions */
-const STORAGE_KEY = "webstart-progress-v1";
+/* ==========================================================
+   WebCourse — інтерактивність без фреймворків
+   - меню на телефоні
+   - теми-акордеони з плавним розгортанням
+   - кнопки «Скопіювати» для коду й промту
+   - прогрес навчання (зберігається в браузері)
+   - світла / темна тема (перемикач у шапці)
+   ========================================================== */
 
-const menuToggle = document.querySelector("#menuToggle");
-const mainNav = document.querySelector("#mainNav");
+const STORAGE_KEY = "webcourse-progress-v1";
 
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  mainNav.classList.toggle("is-open", !isExpanded);
-});
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
+/* ---------- Сповіщення ---------- */
+const toast = $("#toast");
+let toastTimer;
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+}
 
-// Accordion: click to expand/collapse; only one section stays open at a time.
-const accordionItems = [...document.querySelectorAll(".accordion-item")];
+/* ---------- Світла / темна тема ---------- */
+const THEME_KEY = "webcourse-theme";
+const root = document.documentElement;
+const themeToggle = $("#themeToggle");
+const themeMeta = $('meta[name="theme-color"]');
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
-accordionItems.forEach((item) => {
-  const trigger = item.querySelector(".accordion-trigger");
-  trigger.addEventListener("click", () => {
-    const willOpen = !item.classList.contains("open");
-    accordionItems.forEach((other) => {
-      other.classList.remove("open");
-      other.querySelector(".accordion-trigger").setAttribute("aria-expanded", "false");
-    });
-    if (willOpen) {
-      item.classList.add("open");
-      trigger.setAttribute("aria-expanded", "true");
-    }
-  });
-});
+// Поточна тема: обрана вручну або системна
+const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
 
-const checkboxes = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
-const progressBar = document.querySelector("#progressBar");
-const progressText = document.querySelector("#progressText");
-const progressPercent = document.querySelector("#progressPercent");
+function paintTheme() {
+  const theme = currentTheme();
+  root.dataset.theme = theme;
+  themeToggle.setAttribute("aria-label", theme === "dark" ? "Увімкнути світлу тему" : "Увімкнути темну тему");
+  themeToggle.title = themeToggle.getAttribute("aria-label");
+  themeMeta.content = theme === "dark" ? "#0f1420" : "#eef1f6";
+}
 
-function readProgress() {
+themeToggle.addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  root.classList.add("theme-anim");
+  root.dataset.theme = next;
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved : [];
+    localStorage.setItem(THEME_KEY, next);
   } catch {
-    return [];
+    /* приватний режим — тема діятиме до перезавантаження */
   }
+  paintTheme();
+  setTimeout(() => root.classList.remove("theme-anim"), 450);
+});
+
+// Поки користувач нічого не обрав — стежимо за системною темою
+systemDark.addEventListener("change", () => {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(THEME_KEY);
+  } catch {}
+  if (!saved) {
+    delete root.dataset.theme;
+    paintTheme();
+  }
+});
+
+paintTheme();
+
+/* ---------- Меню ---------- */
+const burger = $("#burger");
+const nav = $("#nav");
+
+function setMenu(open) {
+  burger.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("is-open", open);
+}
+burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+$$("a", nav).forEach((link) => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+document.addEventListener("click", (e) => {
+  if (!nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+});
+
+/* ---------- Теми-акордеони ---------- */
+const topics = $$(".topic");
+const toggleAllBtn = $("#toggleAll");
+
+function setTopic(topic, open) {
+  const btn = $(".topic__btn", topic);
+  const panel = $(".topic__panel", topic);
+  topic.classList.toggle("is-open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  // Згорнута тема не повинна ловити фокус клавіатури
+  panel.inert = !open;
 }
 
-function updateProgress(save = true) {
-  const completed = checkboxes.filter((checkbox) => checkbox.checked).length;
-  const percent = Math.round((completed / checkboxes.length) * 100);
-
-  progressBar.style.width = `${percent}%`;
-  progressText.textContent = `${completed} із ${checkboxes.length} етапів завершено`;
-  progressPercent.textContent = `${percent}%`;
-
-  checkboxes.forEach((checkbox) => {
-    const step = Number(checkbox.dataset.step);
-    const status = document.querySelector(`#panel-${step + 1}`)
-      ?.closest(".accordion-item")
-      ?.querySelector(".step-status");
-    if (status) status.textContent = checkbox.checked ? "✓" : String(step + 1).padStart(2, "0");
+topics.forEach((topic, i) => {
+  const btn = $(".topic__btn", topic);
+  const panel = $(".topic__panel", topic);
+  const id = `topic-panel-${i}`;
+  panel.id = id;
+  btn.setAttribute("aria-controls", id);
+  setTopic(topic, false);
+  btn.addEventListener("click", () => {
+    setTopic(topic, !topic.classList.contains("is-open"));
+    syncToggleAll();
   });
+});
 
-  if (save) {
-    const state = checkboxes
-      .filter((checkbox) => checkbox.checked)
-      .map((checkbox) => Number(checkbox.dataset.step));
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // The checklist still works if browser storage is unavailable.
-    }
-  }
+function syncToggleAll() {
+  const allOpen = topics.every((t) => t.classList.contains("is-open"));
+  toggleAllBtn.textContent = allOpen ? "Згорнути все" : "Розгорнути все";
+  toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
 }
-
-const savedProgress = readProgress();
-checkboxes.forEach((checkbox) => {
-  checkbox.checked = savedProgress.includes(Number(checkbox.dataset.step));
-  checkbox.addEventListener("change", () => updateProgress());
-});
-updateProgress(false);
-
-document.querySelector("#resetProgress").addEventListener("click", () => {
-  checkboxes.forEach((checkbox) => { checkbox.checked = false; });
-  updateProgress();
+toggleAllBtn.addEventListener("click", () => {
+  const open = !topics.every((t) => t.classList.contains("is-open"));
+  topics.forEach((t) => setTopic(t, open));
+  syncToggleAll();
 });
 
-const copyButton = document.querySelector("#copyPrompt");
-const promptText = document.querySelector("#promptText");
-const copyHint = document.querySelector("#copyHint");
+// Перехід за посиланням на розділ — відкриваємо його першу тему
+$$('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const section = document.getElementById(link.getAttribute("href").slice(1));
+    const first = section && $(".topic", section);
+    if (first && !first.classList.contains("is-open")) {
+      setTopic(first, true);
+      syncToggleAll();
+    }
+  });
+});
 
-copyButton.addEventListener("click", async () => {
-  const text = promptText.textContent.trim();
+/* ---------- Копіювання ---------- */
+async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    copyButton.textContent = "Скопійовано ✓";
-    copyHint.textContent = "Промт скопійовано. Можеш вставити його в ChatGPT.";
+    return true;
   } catch {
-    copyHint.textContent = "Не вдалося скопіювати автоматично. Виділи текст промту та скопіюй вручну.";
+    // Запасний варіант для старих браузерів і file://
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
   }
-  window.setTimeout(() => { copyButton.textContent = "Копіювати ↗"; }, 2200);
+}
+
+// Кнопка «Копіювати» на кожному блоці коду
+$$(".code").forEach((block) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "copy-btn";
+  btn.textContent = "Копіювати";
+  btn.addEventListener("click", async () => {
+    const ok = await copyText($("code", block).innerText);
+    btn.textContent = ok ? "Скопійовано ✓" : "Не вдалося";
+    btn.classList.toggle("is-copied", ok);
+    setTimeout(() => {
+      btn.textContent = "Копіювати";
+      btn.classList.remove("is-copied");
+    }, 1800);
+  });
+  block.append(btn);
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+// Кнопки з data-copy="#selector" (промт)
+$$("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const source = $(btn.dataset.copy);
+    const ok = source && (await copyText(source.innerText.trim()));
+    showToast(ok ? "Промт скопійовано — встав його в ChatGPT" : "Не вдалося скопіювати");
+  });
+});
+
+/* ---------- Демо-кнопка з прикладу script.js ---------- */
+$("#helloBtn").addEventListener("click", () => showToast("Вітаю! Ви створили свій перший сайт 🚀"));
+
+/* ---------- Прогрес ---------- */
+const progressBar = $("#progressBar");
+const progressText = $("#progressText");
+const progressRole = $(".progress");
+const checkboxes = $$(".done input");
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
+function saveProgress(done) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+  } catch {
+    /* приватний режим — прогрес просто не збережеться */
+  }
+}
+
+const done = loadProgress();
+
+function renderProgress() {
+  const total = checkboxes.length;
+  const count = checkboxes.filter((c) => c.checked).length;
+  const percent = total ? Math.round((count / total) * 100) : 0;
+  progressBar.style.width = `${percent}%`;
+  progressRole.setAttribute("aria-valuenow", String(percent));
+  progressText.textContent = `${count} з ${total} тем виконано · ${percent}%`;
+
+  topics.forEach((topic) => {
+    const box = $(".done input", topic);
+    topic.classList.toggle("is-done", !!box?.checked);
+  });
+
+  // Етап у верхній смузі позначається, коли виконано всі його теми
+  $$(".steps a").forEach((link) => {
+    const section = document.getElementById(link.getAttribute("href").slice(1));
+    const boxes = $$(".done input", section);
+    link.parentElement.classList.toggle("is-done", boxes.length > 0 && boxes.every((b) => b.checked));
+  });
+}
+
+checkboxes.forEach((box) => {
+  const key = box.closest(".topic").dataset.topic;
+  box.checked = done.has(key);
+  box.addEventListener("change", () => {
+    if (box.checked) done.add(key);
+    else done.delete(key);
+    saveProgress(done);
+    renderProgress();
+    if (checkboxes.every((c) => c.checked)) showToast("🎉 Усі теми пройдено!");
+  });
+});
+
+$("#resetProgress").addEventListener("click", () => {
+  done.clear();
+  checkboxes.forEach((c) => (c.checked = false));
+  saveProgress(done);
+  renderProgress();
+  showToast("Прогрес скинуто");
+});
+
+renderProgress();
+
+/* ---------- Активний пункт меню під час прокрутки ---------- */
+const navLinks = $$("a", nav);
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${entry.target.id}`));
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+$$(".section").forEach((section) => observer.observe(section));
+
+/* ---------- Рік у футері ---------- */
+$("#year").textContent = new Date().getFullYear();
